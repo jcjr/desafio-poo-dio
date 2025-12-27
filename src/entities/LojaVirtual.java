@@ -44,7 +44,7 @@ public class LojaVirtual {
 		this.veiculo.add(veiculo);
 	}
 	
-	public String listarVeiculos() {
+	public void listarVeiculos() {
 		System.out.println("Vaículos cadastrados na loja:");
 		System.out.printf("Fabricante \t Modelo \t\t Ano \t Cor \t\t Preço\n");
 		for (Veiculos veic : veiculo) {
@@ -67,7 +67,8 @@ public class LojaVirtual {
 			} else {
 				preco = " \t ";
 			}	
-			return veic.getFabricante() + modelo + veic.getAnoDeFabricacao() + " \t " + veic.getCor() + preco + veic.getPreco();
+			System.out.println(veic.getFabricante() + modelo + veic.getAnoDeFabricacao() + 
+					" \t " + veic.getCor() + preco + veic.getPreco());
 		}		
 	}
 

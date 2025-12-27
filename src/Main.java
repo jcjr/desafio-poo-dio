@@ -46,7 +46,7 @@ public class Main {
 		
 		System.out.println();
 		
-		System.out.println(loja.listarVeiculos());
+		loja.listarVeiculos();
 		
 		/*System.out.println("Vaículos cadastrados na loja:");
 		System.out.printf("Fabricante \t Modelo \t\t Ano \t Cor \t\t Preço\n");
