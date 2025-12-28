@@ -92,20 +92,15 @@ public class LojaVirtual {
 			
 			System.out.println(nomeCliente + modeloVeiculo +
 					String.format("R$ %.2f", veiculo.get(i).getPreco()));
-		}		
-		
-		double somaTotal = getCliente().stream()
-				.mapToDouble(c -> {
-					int index = getCliente().indexOf(c);
-					return getVeiculo().get(index).getPreco();
-				})
-				.sum();
+		}	
+		double somaTotal = calcularTotalVendas();
 		System.out.printf("\nValor total das vendas: R$ %.2f\n", somaTotal);
 	}
 
-	@Override
-	public String toString() {
-		return "LojaVirtual [cliente=" + cliente + ", veiculo=" + veiculo + "]";
+	public double calcularTotalVendas() {
+		return this.veiculo.stream()
+				.mapToDouble(Veiculos::getPreco)
+				.sum();
 	}	
 
 }

@@ -68,10 +68,4 @@ public class Veiculos {
 		this.preco = preco;
 	}
 
-	@Override
-	public String toString() {
-		return "Veiculos [" + fabricante + ", " + modelo + ", " + anoDeFabricacao + 
-			   ", " + cor + ", R$ " + preco + "]";
-	}
-	
 }

@@ -30,10 +30,4 @@ public class PessoaJuridica extends Clientes {
 		System.out.println(getNome() + " \t " + getCnpj() + " \t " + getTelefone() + " \t " + getEmail());
 	}
 
-	@Override
-	public String toString() {
-		return "Clientes [" + getNome() + ", " + cnpj + ", " + getTelefone()
-				+ ", " + getEmail() + "]";
-	}
-
 }

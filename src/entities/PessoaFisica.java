@@ -30,10 +30,4 @@ public class PessoaFisica extends Clientes {
 		System.out.println(getNome() + " \t " + getCpf() + " \t\t " + getTelefone() + " \t " + getEmail());
 	}
 
-	@Override
-	public String toString() {
-		return "Clientes [" + getNome() + ", " + cpf + ", " + getTelefone()
-				+ ", " + getEmail() + "]";
-	}
-
 }

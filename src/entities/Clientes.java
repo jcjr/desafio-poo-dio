@@ -57,11 +57,4 @@ public abstract class Clientes {
 		this.email = email;
 	}
 
-
-	@Override
-	public String toString() {
-		return "Clientes [" + nome + ", " + endereco + ", " + telefone
-				+ ", " + email + "]";
-	}
-
 }
