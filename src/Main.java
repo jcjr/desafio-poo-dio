@@ -3,76 +3,65 @@ import java.util.List;
 
 import entities.Clientes;
 import entities.LojaVirtual;
+import entities.PessoaFisica;
+import entities.PessoaJuridica;
 import entities.Veiculos;
 
 public class Main {
 
 	public static void main(String[] args) {
 		
-		Clientes cliente1 = new Clientes("José Maria", "123.456.789-00", "(21) 99855-5472", "jose@maria.com");
-		Clientes cliente2 = new Clientes("Maria Joaquina", "987.654.321-00", "(21) 99876-5432", "mariaj@gmail.com");
-		Clientes cliente3 = new Clientes("Alisson Becker", "456.789.123-00", "(31) 93456-7890", "alisson@gmail.com");
-		
-		Veiculos veiculo1 = new Veiculos("Ford", "Fiesta", 2015, "Prata", 35000.00);
-		Veiculos veiculo2 = new Veiculos("Chevrolet", "Onix", 2018, "Preto", 45000.00);
-		Veiculos veiculo3 = new Veiculos("Volkswagen", "Gol", 2012, "Branco", 25000.00);
-		Veiculos veiculo4 = new Veiculos("Hyundai", "HB20", 2020, "Vermelho", 60000.00);
-		Veiculos veiculo5 = new Veiculos("Toyota", "Corolla", 2019, "Azul", 80000.00);
-		Veiculos veiculo6 = new Veiculos("Honda", "Civic", 2017, "Cinza", 70000.00);
-		
 		List<Clientes> clientesCadastrados = new ArrayList<>();
-		clientesCadastrados.add(cliente1);
-		clientesCadastrados.add(cliente2);
-		clientesCadastrados.add(cliente3);
+		clientesCadastrados.add(new PessoaFisica("José Maria", "123.456.789-00", "(84) 99855-5472", "josemaria@gmail.com"));
+		clientesCadastrados.add(new PessoaFisica("Maria Joaquina", "987.654.321-00", "(85) 99876-5432", "mariaj@gmail.com"));
+		clientesCadastrados.add(new PessoaFisica("Alisson Becker", "456.789.123-00", "(31) 93456-7890", "alisson@gmail.com"));
+		
+		clientesCadastrados.add(new PessoaJuridica("Empresa X", "12.345.678/0001-00", "(83) 91234-5678", "empresax@gmail.com"));
+		clientesCadastrados.add(new PessoaJuridica("Empresa Y", "98.765.432/0001-00", "(88) 98765-4321", "empresay@gmail.com"));
+		clientesCadastrados.add(new PessoaJuridica("Empresa Z", "45.678.912/0001-00", "(21) 93456-1234", "empresaz@gmail.com"));
 		
 		List<Veiculos> veiculosDisponiveis = new ArrayList<>();
-		veiculosDisponiveis.add(veiculo1);
-		veiculosDisponiveis.add(veiculo2);
-		veiculosDisponiveis.add(veiculo3);
-		veiculosDisponiveis.add(veiculo4);
-		veiculosDisponiveis.add(veiculo5);
+		veiculosDisponiveis.add(new Veiculos("Ford", "Fiesta", 2015, "Prata", 35000.00));
+		veiculosDisponiveis.add(new Veiculos("Chevrolet", "Onix", 2018, "Preto", 45000.00));
+		veiculosDisponiveis.add(new Veiculos("Volkswagen", "Gol", 2012, "Branco", 25000.00));
+		veiculosDisponiveis.add(new Veiculos("Hyundai", "HB20", 2020, "Vermelho", 60000.00));
+		veiculosDisponiveis.add(new Veiculos("Toyota", "Corolla", 2019, "Azul", 80000.00));
+		veiculosDisponiveis.add(new Veiculos("Honda", "Civic", 2017, "Cinza", 70000.00));
+		veiculosDisponiveis.add(new Veiculos("Nissan", "Versa", 2016, "Prata", 40000.00));
+		veiculosDisponiveis.add(new Veiculos("Renault", "Sandero", 2014, "Preto", 30000.00));
 			
 		LojaVirtual loja = new LojaVirtual();
-		loja.realizarVenda(cliente1, veiculo2);
-		loja.realizarVenda(cliente2, veiculo4);
-		loja.realizarVenda(cliente1, veiculo1);
-		loja.realizarVenda(cliente3, veiculo5);
+		loja.realizarVenda(clientesCadastrados.get(0), veiculosDisponiveis.get(1));
+		loja.realizarVenda(clientesCadastrados.get(1), veiculosDisponiveis.get(3));
+		loja.realizarVenda(clientesCadastrados.get(0), veiculosDisponiveis.get(0));
+		loja.realizarVenda(clientesCadastrados.get(2), veiculosDisponiveis.get(4));
+		loja.realizarVenda(clientesCadastrados.get(3), veiculosDisponiveis.get(2));
+		loja.realizarVenda(clientesCadastrados.get(4), veiculosDisponiveis.get(5));
+		loja.realizarVenda(clientesCadastrados.get(5), veiculosDisponiveis.get(7));
+		loja.realizarVenda(clientesCadastrados.get(4), veiculosDisponiveis.get(6));
 		
 		System.out.println("Clientes cadastrados na loja:");
-		System.out.printf("Nome \t\t CPF \t\t Telefone: \t\t Email\n");
-		for (Clientes cliente : clientesCadastrados) {
-			System.out.println(cliente.getNome() + " \t " + cliente.getCpf() + " \t " + cliente.getTelefone() + " \t " + cliente.getEmail());
+		System.out.printf("NOME \t\t CPF/CNPJ \t\t TELEFONE \t\t EMAIL\n");
+		for(Clientes cd: clientesCadastrados) {
+			if(cd instanceof PessoaFisica) {
+				PessoaFisica pf = (PessoaFisica) cd;
+				pf.listarDados();
+				continue;
+			} else {
+				PessoaJuridica pj = (PessoaJuridica) cd;
+				pj.listarDados();
+				continue;
+			}
 		}
 		
-		System.out.println();
+		System.out.printf("\n--------------------------------------------------------\n\n");
 		
 		loja.listarVeiculos();
 		
-		/*System.out.println("Vaículos cadastrados na loja:");
-		System.out.printf("Fabricante \t Modelo \t\t Ano \t Cor \t\t Preço\n");
-		for (Veiculos veiculo : veiculosDisponiveis) {
-			String modelo;
-			String preco;
-			if(veiculo.getFabricante().length() < 8) {
-				modelo = " \t\t " + veiculo.getModelo();
-			} else {
-				modelo = " \t " + veiculo.getModelo();
-			}
-			
-			if(veiculo.getModelo().length() < 8) {
-				modelo += "\t\t ";
-			} else {
-				modelo += " \t ";
-			}
-			
-			if(veiculo.getCor().length() <= 6) {
-				preco = " \t\t ";
-			} else {
-				preco = " \t ";
-			}
-			
-			System.out.println(veiculo.getFabricante() + modelo + veiculo.getAnoDeFabricacao() + " \t " + veiculo.getCor() + preco + veiculo.getPreco());	
-		}	*/
+		System.out.printf("\n--------------------------------------------------------\n\n");
+		
+		loja.listarVendas();
+		
 	}
 
 }

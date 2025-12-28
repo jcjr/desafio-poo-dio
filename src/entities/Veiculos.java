@@ -17,6 +17,7 @@ public class Veiculos {
 		this.modelo = modelo;
 		this.anoDeFabricacao = anoDeFabricacao;
 		this.cor = cor;
+		this.preco = preco;
 	}
 	
 	public Veiculos(Veiculos veiculo) {

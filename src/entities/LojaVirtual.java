@@ -38,15 +38,10 @@ public class LojaVirtual {
 	public void setVeiculo(List<Veiculos> veiculo) {
 		this.veiculo = veiculo;
 	}
-	
-	public void realizarVenda(Clientes cliente, Veiculos veiculo) {
-		this.cliente.add(cliente);
-		this.veiculo.add(veiculo);
-	}
-	
+		
 	public void listarVeiculos() {
 		System.out.println("Vaículos cadastrados na loja:");
-		System.out.printf("Fabricante \t Modelo \t\t Ano \t Cor \t\t Preço\n");
+		System.out.printf("FABRICANTE \t MODELO \t\t ANO \t COR \t\t PREÇO\n");
 		for (Veiculos veic : veiculo) {
 			String modelo;
 			String preco;
@@ -68,8 +63,44 @@ public class LojaVirtual {
 				preco = " \t ";
 			}	
 			System.out.println(veic.getFabricante() + modelo + veic.getAnoDeFabricacao() + 
-					" \t " + veic.getCor() + preco + veic.getPreco());
+					" \t " + veic.getCor() + preco + String.format("R$ %.2f", veic.getPreco()));
 		}		
+	}
+	
+	public void realizarVenda(Clientes cliente, Veiculos veiculo) {
+		this.cliente.add(cliente);
+		this.veiculo.add(veiculo);
+	}
+	
+	public void listarVendas() {
+		System.out.println("Vendas realizadas:");
+		System.out.printf("CLIENTE \t\t VEÍCULO \t PREÇO\n");
+		for (int i = 0; i < cliente.size(); i++) {
+			String nomeCliente;
+			String modeloVeiculo;
+			if(cliente.get(i).getNome().length() < 8) {
+				nomeCliente = cliente.get(i).getNome() + " \t\t ";
+			} else {
+				nomeCliente = cliente.get(i).getNome() + " \t ";
+			}
+			
+			if(veiculo.get(i).getModelo().length() <= 6) {
+				modeloVeiculo = veiculo.get(i).getModelo() + " \t\t ";
+			} else {
+				modeloVeiculo = veiculo.get(i).getModelo() + " \t ";
+			}
+			
+			System.out.println(nomeCliente + modeloVeiculo +
+					String.format("R$ %.2f", veiculo.get(i).getPreco()));
+		}		
+		
+		double somaTotal = getCliente().stream()
+				.mapToDouble(c -> {
+					int index = getCliente().indexOf(c);
+					return getVeiculo().get(index).getPreco();
+				})
+				.sum();
+		System.out.printf("\nValor total das vendas: R$ %.2f\n", somaTotal);
 	}
 
 	@Override

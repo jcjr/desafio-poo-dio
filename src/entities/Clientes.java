@@ -1,9 +1,9 @@
 package entities;
 
-public class Clientes {
+public abstract class Clientes {
 	
 	private String nome;
-	private String cpf;
+	private String endereco;
 	private String telefone;
 	private String email;
 	
@@ -11,17 +11,16 @@ public class Clientes {
 		 
 	}
 
-	public Clientes(String nome, String cpf, String telefone, String email) {
-		super();
+	public Clientes(String nome, String endereco, String telefone, String email) {
 		this.nome = nome;
-		this.cpf = cpf;
+		this.endereco = endereco;
 		this.telefone = telefone;
 		this.email = email;
 	}
 	
 	public Clientes(Clientes cliente) {
 		this.nome = cliente.nome;
-		this.cpf = cliente.cpf;
+		this.endereco = cliente.endereco;
 		this.telefone = cliente.telefone;
 		this.email = cliente.email;
 	}
@@ -34,12 +33,12 @@ public class Clientes {
 		this.nome = nome;
 	}
 
-	public String getCpf() {
-		return cpf;
+	public String getEndereco() {
+		return endereco;
 	}
 
-	public void setCpf(String cpf) {
-		this.cpf = cpf;
+	public void setEndereco(String endereco) {
+		this.endereco = endereco;
 	}
 
 	public String getTelefone() {
@@ -61,7 +60,7 @@ public class Clientes {
 
 	@Override
 	public String toString() {
-		return "Clientes [" + nome + ", " + cpf + ", " + telefone
+		return "Clientes [" + nome + ", " + endereco + ", " + telefone
 				+ ", " + email + "]";
 	}
 
